@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이정풍의 취미 기록장</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: #0f172a;
+      color: #f1f5f9;
+      line-height: 1.65;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #ffffff;
+      padding: 40px 32px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(5, 150, 105, 0.28);
+      margin-bottom: 28px;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 16px;
+      opacity: 0.94;
+      margin-bottom: 18px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.95);
+      color: #065f46;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .hero-btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #10b981;
+    }
+
+    .card .emoji {
+      font-size: 30px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .card-btn:hover {
+      background: #10b981;
+      color: #0f172a;
+    }
+
+    .log-box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .log-box h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+      color: #f8fafc;
+    }
+
+    .log-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #334155;
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+    }
+
+    .log-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: #34d399;
+      white-space: nowrap;
+    }
+
+    .log-text {
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <span class="badge">2026 · GitHub + Notion 연동</span>
+      <h1>이정풍의 취미 기록장</h1>
+      <p>테니스, 낚시, 여행, 그리고 요즘 푹 빠진 AI 공부를 차곡차곡 모으는 나만의 공간입니다.</p>
+      <a class="hero-btn" href="https://road-lancer-1c5.notion.site/447469931b62816cbe9de7ccabece91d" target="_blank" rel="noopener noreferrer">
+        전체 노션 기록장 열기 →
+      </a>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <span class="emoji">🎾</span>
+        <h2>테니스</h2>
+        <p>땀 흘리며 코트에서 스트레스 날리는 시간! 장비 세팅과 경기 기록을 노션에 모아 둡니다.</p>
+        <div class="tag-list">
+          <span class="tag">#윌슨라켓</span>
+          <span class="tag">#1그립</span>
+          <span class="tag">#운동기록</span>
+        </div>
+        <a class="card-btn" href="https://road-lancer-1c5.notion.site/447469931b628126a9a4f62a03e2111b" target="_blank" rel="noopener noreferrer">
+          테니스 기록 보기 →
+        </a>
+      </div>
+
+      <div class="card">
+        <span class="emoji">🎣</span>
+        <h2>낚시</h2>
+        <p>가로등 아래 발판 좋은 방파제에서 즐기는 밤 볼락 낚시. 출조 포인트와 조과 메모!</p>
+        <div class="tag-list">
+          <span class="tag">#볼락낚시</span>
+          <span class="tag">#야간출조</span>
+          <span class="tag">#동해안</span>
+        </div>
+        <a class="card-btn" href="https://road-lancer-1c5.notion.site/447469931b6281a2a8daef3319f30d1f" target="_blank" rel="noopener noreferrer">
+          낚시 출조 기록 보기 →
+        </a>
+      </div>
+
+      <div class="card">
+        <span class="emoji">✈️</span>
+        <h2>여행</h2>
+        <p>기내 수화물 10kg 가볍게 떠나서 맛있는 거 먹고, 사진으로 남기는 자유 여행 기록.</p>
+        <div class="tag-list">
+          <span class="tag">#도쿄</span>
+          <span class="tag">#유후인</span>
+          <span class="tag">#다음은후지산</span>
+        </div>
+        <a class="card-btn" href="https://road-lancer-1c5.notion.site/447469931b6281c0a5c7d1a521a52f68" target="_blank" rel="noopener noreferrer">
+          여행 기록 보기 →
+        </a>
+      </div>
+
+      <div class="card">
+        <span class="emoji">🤖</span>
+        <h2>AI · 자동화 공부</h2>
+        <p>맥미니로 봇 만들고, 영상 자동 편집하고, 나만의 첫 홈페이지까지 직접 만들어 본 기록!</p>
+        <div class="tag-list">
+          <span class="tag">#맥미니</span>
+          <span class="tag">#노션</span>
+          <span class="tag">#첫홈페이지</span>
+        </div>
+        <a class="card-btn" href="https://road-lancer-1c5.notion.site/AI-447469931b6281d3ae23f87d82f02e64" target="_blank" rel="noopener noreferrer">
+          AI 공부 노트 보기 →
+        </a>
+      </div>
+    </section>
+
+    <section class="log-box">
+      <h2>📝 최근 기록</h2>
+      <div class="log-item">
+        <span class="log-date">2026-12-31</span>
+        <span class="log-text">홈페이지 ↔ 노션 연동 완료! 이제 글·사진은 노션에만 올리면 끝 🎉</span>
+      </div>
+      <div class="log-item">
+        <span class="log-date">2026-12-22</span>
+        <span class="log-text">포항 송라면 조사리방파제 밤 볼락 낚시 출조 완료</span>
+      </div>
+      <div class="log-item">
+        <span class="log-date">2026-12-18</span>
+        <span class="log-text">도쿄 3박 4일 자유 여행 귀국 (야나카 긴자, 아키하바라, 소바 맛집!)</span>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 이정풍의 취미 기록장 · 비용 0원 (GitHub Pages + Notion 연동)</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
