@@ -49,6 +49,7 @@ footer{text-align:center;color:#94a3b8;font-size:13px}
 .comment-note{color:#94a3b8;font-size:14px;margin:0 0 18px}
 @media(max-width:620px){body{padding:18px 12px 36px}.grid{grid-template-columns:1fr}header{padding:26px 22px}.log-item{flex-direction:column;gap:3px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.card:hover{transform:none}}
+.comment-box form{display:grid;gap:10px}.comment-box label{font-weight:600;font-size:14px}.comment-box input,.comment-box textarea{width:100%;border:1px solid #475569;background:#0f172a;color:#f1f5f9;border-radius:10px;padding:12px;font:inherit}.comment-box textarea{min-height:100px;resize:vertical}.comment-box button{justify-self:end;background:#10b981;color:#062e24;border:0;border-radius:10px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}.comment-box button:disabled{opacity:.55}.comment-box small,#guest-status{color:#94a3b8}#guest-list article{border-top:1px solid #334155;padding:14px 0;overflow-wrap:anywhere}#guest-list p{white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -120,19 +121,58 @@ footer{text-align:center;color:#94a3b8;font-size:13px}
 <div class="log-item"><span class="log-date">2026-12-18</span><span>도쿄 3박 4일 자유 여행 귀국 (야나카 긴자, 아키하바라, 소바 맛집!)</span></div>
 </section>
 
-    <section class="comment-box" aria-label="방명록 댓글">
-      <h2>💬 방명록 · 한마디 남기기</h2>
-      <p class="comment-note">로그인 없이 이름 · 이메일(비공개) · 한마디만 적으시면 바로 남길 수 있어요! (이모지 반응도 환영해요 😊)</p>
-      <div
-        id="zoomment"
-        data-theme="dark"
-        data-language="en"
-        data-gravatar="monsterid"
-        data-emotions="❤️,😀,👍,🎉,💡,👏"
-        data-visitors="true"
-      ></div>
-      <script src="https://cdn.zoomment.com/zoomment.min.js" defer></script>
-    </section>
+    <section class="comment-box" aria-labelledby="guest-title">
+<h2 id="guest-title">💬 방명록 · 한마디 남기기</h2>
+<p class="comment-note">이름과 한마디만 남겨 주세요. 이메일과 로그인은 필요하지 않습니다.</p>
+<form id="guest-form">
+<label for="guest-name">이름 또는 별명</label>
+<input id="guest-name" maxlength="30" required autocomplete="nickname" placeholder="이름을 입력하세요">
+<label for="guest-message">한마디</label>
+<textarea id="guest-message" maxlength="1000" required placeholder="응원이나 이야기를 남겨 주세요"></textarea>
+<button id="guest-send" type="submit">남기기</button>
+</form>
+<p id="guest-status" role="status" aria-live="polite"></p>
+<div id="guest-list" aria-label="최근 방명록"></div>
+</section>
+<script>
+(() => {
+const endpoint = 'https://script.google.com/macros/s/AKfycbw652_kEu7abhqdvLEEAWA1QRRh2OtrFxIpI2PMOkEEJzaLsysWKK5uAQ9cMn8CiB8k/exec';
+const form = document.getElementById('guest-form');
+const status = document.getElementById('guest-status');
+const list = document.getElementById('guest-list');
+const send = document.getElementById('guest-send');
+async function load() {
+ const response = await fetch(endpoint);
+ const data = await response.json();
+ if (!response.ok || !data.ok || !Array.isArray(data.entries)) throw new Error('load');
+ list.replaceChildren();
+ if (!data.entries.length) { const p = document.createElement('p'); p.textContent = '아직 남겨진 한마디가 없습니다.'; list.append(p); }
+ data.entries.forEach(row => {
+  const item = document.createElement('article');
+  const name = document.createElement('strong'); name.textContent = row.name;
+  const date = document.createElement('small'); date.textContent = ' · ' + row.date;
+  const message = document.createElement('p'); message.textContent = row.message;
+  item.append(name, date, message); list.append(item);
+ });
+}
+load().catch(() => { status.textContent = '방명록을 불러오지 못했습니다. 새로고침해 주세요.'; });
+form.addEventListener('submit', async event => {
+ event.preventDefault();
+ const name = document.getElementById('guest-name').value.trim();
+ const message = document.getElementById('guest-message').value.trim();
+ if (!name || !message) { status.textContent = '이름과 한마디를 입력해 주세요.'; return; }
+ send.disabled = true; status.textContent = '남기는 중입니다.';
+ try {
+  const response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body:JSON.stringify({name,message})});
+  const data = await response.json();
+  if (!response.ok || !data.ok) throw new Error('save');
+  form.reset(); status.textContent = '한마디를 남겼습니다.';
+  try { await load(); } catch { status.textContent = '저장했습니다. 새로고침해 주세요.'; }
+ } catch { status.textContent = '저장 여부를 확인하지 못했습니다. 목록을 새로고침해 주세요.'; }
+ finally { send.disabled = false; }
+});
+})();
+</script>
 <footer>© 2026 이정풍의 취미 기록장 · 비용 0원 (GitHub Pages + Notion 연동)</footer>
 </main>
 </body>
