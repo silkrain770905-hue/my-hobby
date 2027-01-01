@@ -39,7 +39,16 @@ h2{font-size:21px;line-height:1.35;margin:0 0 8px}
 .log-box{padding:24px 24px 16px;margin-bottom:24px}
 .log-box h2{margin-bottom:8px}
 .log-item{display:flex;align-items:baseline;gap:14px;padding:12px 14px;margin:0 -14px;border-bottom:1px solid #334155;border-radius:10px;font-size:15px;color:inherit;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
-.log-item:last-child{border-bottom:0}
+.log-item:last-child,.log-item.is-last{border-bottom:0}
+.log-item[hidden]{display:none}
+.log-pager{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px}
+.log-pager[hidden]{display:none}
+.log-pager button{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;background:#0f172a;border:1px solid #334155;border-radius:10px;color:#cbd5e1;font:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.log-pager button:not(:disabled):hover,.log-pager button:focus-visible{border-color:#10b981;background:rgba(16,185,129,.12);color:#6ee7b7}
+.log-pager button:disabled{opacity:.35;cursor:default}
+.log-pager .log-nav{font-size:20px;padding:0 10px}
+.log-pages{display:flex;gap:8px}
+.log-pager .log-pages button.is-active,.log-pager .log-pages button.is-active:hover{border-color:#10b981;background:#10b981;color:#062e24;cursor:default}
 .log-item span+span{flex:1;min-width:0}
 .log-item::after{content:"→";margin-left:auto;flex:none;padding-left:10px;color:#64748b;font-size:14px;transition:color .2s,transform .2s}
 .log-item:hover,.log-item:focus-visible{background:rgba(16,185,129,.12);color:#d1fae5}
@@ -72,7 +81,57 @@ footer{text-align:center;color:#94a3b8;font-size:13px}
 <a class="log-item" href="./ai/"><span class="log-date">2026-12-31</span><span>이정풍의 취미 기록장 첫 홈페이지 개통!</span></a>
 <a class="log-item" href="./fishing/"><span class="log-date">2026-12-22</span><span>포항 송라면 조사리방파제 밤 볼락 낚시 출조 완료</span></a>
 <a class="log-item" href="./travel/"><span class="log-date">2026-12-18</span><span>도쿄 3박 4일 자유 여행 귀국 (야나카 긴자, 아키하바라, 소바 맛집!)</span></a>
+<nav class="log-pager" id="log-pager" aria-label="최근 기록 페이지" hidden>
+<button type="button" class="log-nav" id="log-prev" aria-label="이전 페이지">‹</button>
+<span class="log-pages" id="log-pages"></span>
+<button type="button" class="log-nav" id="log-next" aria-label="다음 페이지">›</button>
+</nav>
 </section>
+<script>
+(() => {
+const box = document.querySelector('.log-box');
+const pager = document.getElementById('log-pager');
+if (!box || !pager) return;
+const items = Array.from(box.querySelectorAll('.log-item'));
+const perPage = 4;
+const totalPages = Math.ceil(items.length / perPage);
+if (totalPages <= 1) { pager.hidden = true; return; }
+const prev = document.getElementById('log-prev');
+const next = document.getElementById('log-next');
+const pages = document.getElementById('log-pages');
+let page = 1;
+const pageButtons = [];
+for (let n = 1; n <= totalPages; n++) {
+ const btn = document.createElement('button');
+ btn.type = 'button';
+ btn.textContent = String(n);
+ btn.setAttribute('aria-label', n + '페이지');
+ btn.addEventListener('click', () => { if (page !== n) { page = n; render(); } });
+ pages.append(btn);
+ pageButtons.push(btn);
+}
+function render() {
+ const start = (page - 1) * perPage;
+ const end = Math.min(start + perPage, items.length) - 1;
+ items.forEach((item, i) => {
+  const visible = i >= start && i <= end;
+  item.hidden = !visible;
+  item.classList.toggle('is-last', i === end);
+ });
+ pageButtons.forEach((btn, i) => {
+  const active = i + 1 === page;
+  btn.classList.toggle('is-active', active);
+  if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+ });
+ prev.disabled = page === 1;
+ next.disabled = page === totalPages;
+ pager.hidden = false;
+}
+prev.addEventListener('click', () => { if (page > 1) { page--; render(); } });
+next.addEventListener('click', () => { if (page < totalPages) { page++; render(); } });
+render();
+})();
+</script>
 <section class="grid" id="hobbies" aria-label="취미별 기록">
 <article class="card tennis" style="--position:center 50%">
 <div class="card-photo">
