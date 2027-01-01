@@ -65,10 +65,14 @@ h2{font-size:21px;line-height:1.35;margin:0 0 8px}
 .news-item .news-chip.is-domestic{--tint:16,185,129;--chip:#6ee7b7}
 .news-item .news-chip.is-economy{--tint:245,158,11;--chip:#fcd34d}
 .news-item .news-chip.is-weather{--tint:6,182,212;--chip:#67e8f9}
-.news-chip{flex:none;min-width:40px;text-align:center;font-size:.7rem;font-weight:700;padding:2px 7px;margin-top:1px;border-radius:99px;border:1px solid rgba(var(--tint),.45);background:rgba(var(--tint),.16);color:var(--chip)}
+.news-item .news-chip.is-muse-economy{--tint:245,158,11;--chip:#fcd34d}
+.news-item .news-chip.is-muse-flight{--tint:14,165,233;--chip:#7dd3fc}
+.news-item .news-chip.is-muse-trackpad{--tint:139,92,246;--chip:#d8b4fe}
+.news-item .news-chip.is-muse-job{--tint:16,185,129;--chip:#6ee7b7}
+.news-chip{flex:none;min-width:40px;text-align:center;font-size:.7rem;font-weight:700;padding:2px 7px;margin-top:1px;border-radius:99px;border:1px solid rgba(var(--tint),.45);background:rgba(var(--tint),.16);color:var(--chip);white-space:nowrap}
 .news-text{flex:1;min-width:0;overflow-wrap:anywhere}
 .news-fallback{font-size:.82rem;color:#94a3b8;margin:0}
-#hobbies,#guest,#hot-news{scroll-margin-top:24px}
+#hobbies,#guest,#hot-news,#muse-daily{scroll-margin-top:24px}
 footer{text-align:center;color:#94a3b8;font-size:13px}
 
 .comment-box{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:24px;margin-bottom:24px}
@@ -88,6 +92,7 @@ footer{text-align:center;color:#94a3b8;font-size:13px}
 </header>
 <section class="log-box">
 <h2>📝 최근 기록</h2>
+<a class="log-item" href="#muse-daily"><span class="log-date">2027-01-02</span><span>🤖 뮤즈 데일리 체크 자동 연동 완료 [피클]</span></a>
 <a class="log-item" href="#hot-news"><span class="log-date">2027-01-02</span><span>📰 그록 오늘의 핫 뉴스 자동 연동 완료 [피클]</span></a>
 <a class="log-item" href="./ai/"><span class="log-date">2027-01-02</span><span>🎨 AI 팀 한눈에 보기 손그림 분업표 추가 [피클]</span></a>
 <a class="log-item" href="./ai/"><span class="log-date">2027-01-01</span><span>🖥️ AI 노트 — 맥미니 장비 사진 2장 추가 [피클]</span></a>
@@ -193,6 +198,60 @@ fetch('./news/grok-latest.json', { cache: 'no-store' })
    const chip = document.createElement('span');
    chip.className = 'news-chip' + (chipClass[cat] ? ' ' + chipClass[cat] : '');
    chip.textContent = cat || '뉴스';
+   const text = document.createElement('span');
+   text.className = 'news-text';
+   text.textContent = it.summary.trim();
+   row.append(chip, text);
+   list.append(row);
+  });
+ })
+ .catch(showFallback);
+})();
+</script>
+<section class="news-box" id="muse-daily" aria-labelledby="muse-title">
+<div class="news-head">
+<h2 id="muse-title">🤖 뮤즈 데일리 체크</h2>
+<span class="news-meta" id="muse-meta">뮤즈 자동 업데이트</span>
+</div>
+<div class="news-list" id="muse-list" role="list"><p class="news-fallback">뮤즈 데일리 체크를 불러오는 중이거나 아직 업데이트가 없어요.</p></div>
+</section>
+<script>
+(() => {
+const box = document.getElementById('muse-daily');
+const list = document.getElementById('muse-list');
+const meta = document.getElementById('muse-meta');
+if (!box || !list || !meta) return;
+const FALLBACK = '뮤즈 데일리 체크를 불러오는 중이거나 아직 업데이트가 없어요.';
+const chipClass = new Map([['경제뉴스', 'is-muse-economy'], ['항공권', 'is-muse-flight'], ['트랙패드', 'is-muse-trackpad'], ['채용공고', 'is-muse-job']]);
+function showFallback() {
+ list.replaceChildren();
+ const p = document.createElement('p');
+ p.className = 'news-fallback';
+ p.textContent = FALLBACK;
+ list.append(p);
+}
+fetch('./news/muse-latest.json', { cache: 'no-store' })
+ .then(response => { if (!response.ok) throw new Error('http'); return response.json(); })
+ .then(data => {
+  if (!data || typeof data !== 'object') throw new Error('data');
+  const items = Array.isArray(data.items) ? data.items.filter(it => it && typeof it.summary === 'string' && it.summary.trim()).slice(0, 5) : [];
+  if (!items.length) { showFallback(); return; }
+  const parts = [];
+  if (typeof data.date === 'string' && data.date.trim()) parts.push(data.date.trim());
+  if (typeof data.updated === 'string' && data.updated.trim()) parts.push(data.updated.trim());
+  parts.push('뮤즈 자동 업데이트');
+  meta.textContent = parts.join(' · ');
+  const title = typeof data.title === 'string' && data.title.trim() ? data.title.trim() : '';
+  if (title) list.setAttribute('aria-label', title);
+  list.replaceChildren();
+  items.forEach(it => {
+   const row = document.createElement('div');
+   row.className = 'news-item';
+   row.setAttribute('role', 'listitem');
+   const cat = typeof it.category === 'string' ? it.category.trim() : '';
+   const chip = document.createElement('span');
+   chip.className = 'news-chip' + (chipClass.has(cat) ? ' ' + chipClass.get(cat) : '');
+   chip.textContent = cat || '체크';
    const text = document.createElement('span');
    text.className = 'news-text';
    text.textContent = it.summary.trim();
