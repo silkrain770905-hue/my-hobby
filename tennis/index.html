@@ -22,13 +22,35 @@ header p{margin:0;color:#cbd5e1;font-size:16px}
 .info-label{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-soft);background:rgba(var(--tint),.18);border-radius:99px;padding:4px 11px;margin-bottom:10px}
 .info-card p{margin:0;font-size:20px;font-weight:700;line-height:1.4}
 .info-card small{display:block;margin-top:6px;color:#94a3b8;font-size:13px;font-weight:500}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
-figure{margin:0;background:#1e293b;border:1px solid #334155;border-radius:18px;overflow:hidden}
-figure img{display:block;width:100%;height:auto;background:#0f172a}
-figcaption{padding:10px 16px 12px;font-size:13px;color:#94a3b8}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.thumb{display:block;text-decoration:none;background:#1e293b;border:1px solid #334155;border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s}
+.thumb:hover,.thumb:focus-visible{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 10px 24px #0005}
+.thumb-frame{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#0f172a}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .35s}
+.thumb:hover img{transform:scale(1.04)}
+.thumb-cap{display:block;padding:8px 11px 9px;font-size:12.5px;line-height:1.3;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid #334155;background:#1e293b}
+.hint{margin:-6px 2px 12px;font-size:12.5px;color:#64748b}
 footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:32px}
-@media(max-width:620px){body{padding:18px 12px 36px}header{padding:26px 22px}.gallery{grid-template-columns:1fr}.info-card{padding:18px 20px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.lightbox{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(2,6,23,.95);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:60px 16px 16px;touch-action:none;overscroll-behavior:contain}
+.lightbox[hidden]{display:none}
+.lb-stage{display:flex;align-items:center;justify-content:center;width:100%;flex:1;min-height:0}
+.lb-img{display:block;max-width:92vw;max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 24px 70px #000c;background:#0f172a;user-select:none;-webkit-user-drag:none}
+.lb-bar{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:min(92vw,860px);margin-top:12px;padding:0 2px}
+.lb-caption{font-size:14px;color:#e2e8f0;line-height:1.45;min-width:0}
+.lb-count{flex:none;font-size:13px;font-weight:700;color:var(--accent-soft);letter-spacing:.04em;white-space:nowrap}
+.lb-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;padding:0;font-family:inherit;line-height:1;background:rgba(30,41,59,.85);border:1px solid #475569;color:#f8fafc;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.lb-btn:hover,.lb-btn:focus-visible{background:var(--accent);border-color:var(--accent);color:#062e24}
+.lb-btn:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+.lb-btn[hidden]{display:none}
+.lb-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:46px;height:46px;border-radius:50%;font-size:19px;font-weight:700}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;font-size:34px;padding-bottom:5px}
+.lb-prev{left:max(10px,env(safe-area-inset-left))}
+.lb-next{right:max(10px,env(safe-area-inset-right))}
+html.lb-open{overflow:hidden}
+@media(max-width:680px){body{padding:18px 12px 36px}header{padding:26px 22px}.info-card{padding:18px 20px}}
+@media(max-width:560px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.thumb{border-radius:11px}.thumb-cap{font-size:11px;padding:6px 8px 7px}.lb-close{width:42px;height:42px;font-size:17px}.lb-nav{width:42px;height:42px;font-size:27px}.lb-prev{left:6px}.lb-next{right:6px}.lb-caption{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.thumb:hover,.thumb:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -48,18 +70,128 @@ footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:32px}
 </section>
 
 <h2 class="section-title">라켓 사진</h2>
-<section class="gallery" aria-label="라켓 사진">
-<figure>
-<img src="img/IMG_2228.jpg" alt="테이블 위에 놓인 파란색 테니스 라켓 전체 모습" width="1200" height="1600" loading="lazy" decoding="async">
-<figcaption>🎾 주력 라켓 전체 모습</figcaption>
-</figure>
-<figure>
-<img src="img/IMG_2230.jpg" alt="라켓 프레임에 적힌 100SL · 100in² · 270g · 330mm · 16x18 표기" width="1200" height="1600" loading="lazy" decoding="async">
-<figcaption>📐 프레임 표기 — 100in² · 270g · 330mm · 16×18</figcaption>
-</figure>
+<p class="hint">사진을 누르면 크게 볼 수 있어요</p>
+<section class="gallery" id="tennis-gallery" aria-label="라켓 사진">
+<a class="thumb" href="img/IMG_2228.jpg" data-caption="🎾 주력 라켓 전체 모습" aria-label="주력 라켓 전체 모습 사진 크게 보기">
+<span class="thumb-frame"><img src="img/IMG_2228.jpg" alt="테이블 위에 놓인 파란색 테니스 라켓 전체 모습" width="1200" height="1600" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">🎾 주력 라켓 전체 모습</span>
+</a>
+<a class="thumb" href="img/IMG_2230.jpg" data-caption="📐 프레임 표기 — 100in² · 270g · 330mm · 16×18" aria-label="라켓 프레임 표기 사진 크게 보기">
+<span class="thumb-frame"><img src="img/IMG_2230.jpg" alt="라켓 프레임에 적힌 100SL · 100in² · 270g · 330mm · 16x18 표기" width="1200" height="1600" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">📐 프레임 표기 — 100in² · 270g · 330mm · 16×18</span>
+</a>
 </section>
 
 <footer>© 2027 이정풍</footer>
 </main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+<button class="lb-btn lb-close" id="lb-close" type="button" aria-label="닫기">✕</button>
+<button class="lb-btn lb-nav lb-prev" id="lb-prev" type="button" aria-label="이전 사진">‹</button>
+<button class="lb-btn lb-nav lb-next" id="lb-next" type="button" aria-label="다음 사진">›</button>
+<div class="lb-stage" id="lb-stage"><img class="lb-img" id="lb-img" alt="" decoding="async"></div>
+<div class="lb-bar"><span class="lb-caption" id="lb-caption"></span><span class="lb-count" id="lb-count" aria-live="polite"></span></div>
+</div>
+
+<script>
+(() => {
+const gallery = document.getElementById('tennis-gallery');
+const lb = document.getElementById('lightbox');
+if (!gallery || !lb) return;
+const list = Array.from(gallery.querySelectorAll('.thumb'));
+const lbImg = document.getElementById('lb-img');
+const lbCap = document.getElementById('lb-caption');
+const lbCount = document.getElementById('lb-count');
+const lbStage = document.getElementById('lb-stage');
+const lbBar = lb.querySelector('.lb-bar');
+const btnClose = document.getElementById('lb-close');
+const btnPrev = document.getElementById('lb-prev');
+const btnNext = document.getElementById('lb-next');
+let currentIndex = -1;
+let lastFocus = null;
+
+function show(i) {
+ const n = list.length;
+ if (!n) return;
+ currentIndex = ((i % n) + n) % n;
+ const t = list[currentIndex];
+ const thumbImg = t.querySelector('img');
+ lbImg.src = t.getAttribute('href');
+ lbImg.alt = thumbImg ? thumbImg.alt : '';
+ if (thumbImg) { lbImg.width = thumbImg.getAttribute('width'); lbImg.height = thumbImg.getAttribute('height'); }
+ lbCap.textContent = t.dataset.caption || '';
+ lbCount.textContent = (currentIndex + 1) + ' / ' + n;
+ const multi = n > 1;
+ btnPrev.hidden = !multi;
+ btnNext.hidden = !multi;
+ if (multi) {
+  [currentIndex + 1, currentIndex - 1].forEach(k => {
+   const pre = new Image();
+   pre.src = list[(k % n + n) % n].getAttribute('href');
+  });
+ }
+}
+function openLightbox(t) {
+ const i = list.indexOf(t);
+ if (i < 0) return;
+ lastFocus = document.activeElement;
+ show(i);
+ lb.hidden = false;
+ document.documentElement.classList.add('lb-open');
+ btnClose.focus({preventScroll:true});
+}
+function closeLightbox() {
+ if (lb.hidden) return;
+ lb.hidden = true;
+ document.documentElement.classList.remove('lb-open');
+ if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({preventScroll:true});
+}
+list.forEach(t => t.addEventListener('click', e => {
+ if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+ e.preventDefault();
+ openLightbox(t);
+}));
+btnPrev.addEventListener('click', e => { e.stopPropagation(); show(currentIndex - 1); });
+btnNext.addEventListener('click', e => { e.stopPropagation(); show(currentIndex + 1); });
+btnClose.addEventListener('click', e => { e.stopPropagation(); closeLightbox(); });
+let swiped = false;
+lb.addEventListener('click', e => {
+ if (swiped) return;
+ if (e.target === lb || e.target === lbStage || e.target === lbBar || e.target === lbCap) closeLightbox();
+});
+let touchX = 0, touchY = 0, touching = false;
+lb.addEventListener('touchstart', e => {
+ if (e.touches.length !== 1) { touching = false; return; }
+ touching = true;
+ touchX = e.touches[0].clientX;
+ touchY = e.touches[0].clientY;
+}, {passive:true});
+lb.addEventListener('touchend', e => {
+ if (!touching) return;
+ touching = false;
+ const t = e.changedTouches[0];
+ const dx = t.clientX - touchX;
+ const dy = t.clientY - touchY;
+ if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+  swiped = true;
+  if (dx < 0) show(currentIndex + 1); else show(currentIndex - 1);
+  setTimeout(() => { swiped = false; }, 400);
+ }
+}, {passive:true});
+document.addEventListener('keydown', e => {
+ if (lb.hidden) return;
+ if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+ else if (e.key === 'ArrowRight') { e.preventDefault(); show(currentIndex + 1); }
+ else if (e.key === 'ArrowLeft') { e.preventDefault(); show(currentIndex - 1); }
+ else if (e.key === 'Tab') {
+  const focusables = [btnClose, btnPrev, btnNext].filter(b => !b.hidden);
+  const idx = focusables.indexOf(document.activeElement);
+  e.preventDefault();
+  const nextIdx = e.shiftKey ? (idx <= 0 ? focusables.length - 1 : idx - 1) : (idx + 1) % focusables.length;
+  focusables[nextIdx].focus();
+ }
+});
+})();
+</script>
 </body>
 </html>

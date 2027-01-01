@@ -14,22 +14,47 @@ a:focus-visible{outline:3px solid #fbbf24;outline-offset:4px}
 .topnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .navbtn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;color:#cbd5e1;background:#1e293b;border:1px solid #334155;border-radius:99px;padding:8px 16px;transition:border-color .2s,color .2s,background-color .2s}
 .navbtn:hover{border-color:var(--accent);color:var(--accent-soft);background:rgba(var(--tint),.10)}
-header{background:linear-gradient(135deg,var(--base),#0f172a 88%);padding:36px 30px;border-radius:22px;margin-bottom:26px;box-shadow:0 12px 32px #0003;border:1px solid rgba(var(--tint),.35)}
+header{background:linear-gradient(135deg,var(--base),#0f172a 88%);padding:36px 30px;border-radius:22px;margin-bottom:20px;box-shadow:0 12px 32px #0003;border:1px solid rgba(var(--tint),.35)}
 .badge{display:inline-block;background:rgba(var(--tint),.22);color:var(--accent-soft);border:1px solid rgba(var(--tint),.45);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.14em}
 h1{font-size:clamp(26px,5vw,38px);line-height:1.25;margin:12px 0 8px}
 header p{margin:0;color:#cbd5e1;font-size:16px}
-.section-title{font-size:14px;font-weight:700;color:#94a3b8;letter-spacing:.06em;margin:34px 4px 14px;display:flex;align-items:center;gap:8px}
-.section-title .count{color:var(--accent-soft);background:rgba(var(--tint),.14);border:1px solid rgba(var(--tint),.35);border-radius:99px;padding:2px 10px;font-size:12px;letter-spacing:0}
-.gallery{columns:2;column-gap:16px}
-figure{margin:0 0 16px;background:#1e293b;border:1px solid #334155;border-radius:18px;overflow:hidden;break-inside:avoid;transition:border-color .2s,transform .2s}
-figure:hover{border-color:rgba(var(--tint),.65)}
-figure a{display:block;text-decoration:none}
-figure img{display:block;width:100%;height:auto;background:#0f172a}
-figcaption{padding:10px 16px 12px;font-size:13px;color:#94a3b8}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.tab{appearance:none;-webkit-appearance:none;font:inherit;font-size:14px;font-weight:700;line-height:1;color:#cbd5e1;background:#1e293b;border:1px solid #334155;border-radius:99px;padding:10px 16px;cursor:pointer;transition:border-color .2s,color .2s,background-color .2s}
+.tab:hover{border-color:var(--accent);color:var(--accent-soft)}
+.tab:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#082f49}
+.hint{margin:0 2px 14px;font-size:12.5px;color:#64748b}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.thumb{display:block;text-decoration:none;background:#1e293b;border:1px solid #334155;border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s}
+.thumb[hidden]{display:none}
+.thumb:hover,.thumb:focus-visible{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 10px 24px #0005}
+.thumb-frame{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#0f172a}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;transition:transform .35s}
+.thumb:hover img{transform:scale(1.04)}
+.thumb-cap{display:block;padding:8px 11px 9px;font-size:12.5px;line-height:1.3;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid #334155;background:#1e293b}
 .author-tag{margin:26px 4px 4px;font-size:12px;color:#94a3b8;letter-spacing:.02em}
 footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:34px}
-@media(max-width:680px){body{padding:18px 12px 36px}header{padding:26px 22px}.gallery{columns:1}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.lightbox{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(2,6,23,.95);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:60px 16px 16px;touch-action:none;overscroll-behavior:contain}
+.lightbox[hidden]{display:none}
+.lb-stage{display:flex;align-items:center;justify-content:center;width:100%;flex:1;min-height:0}
+.lb-img{display:block;max-width:92vw;max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 24px 70px #000c;background:#0f172a;user-select:none;-webkit-user-drag:none}
+.lb-bar{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:min(92vw,860px);margin-top:12px;padding:0 2px}
+.lb-caption{font-size:14px;color:#e2e8f0;line-height:1.45;min-width:0}
+.lb-count{flex:none;font-size:13px;font-weight:700;color:var(--accent-soft);letter-spacing:.04em;white-space:nowrap}
+.lb-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;padding:0;font-family:inherit;line-height:1;background:rgba(30,41,59,.85);border:1px solid #475569;color:#f8fafc;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.lb-btn:hover,.lb-btn:focus-visible{background:var(--accent);border-color:var(--accent);color:#082f49}
+.lb-btn:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+.lb-btn[hidden]{display:none}
+.lb-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:46px;height:46px;border-radius:50%;font-size:19px;font-weight:700}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;font-size:34px;padding-bottom:5px}
+.lb-nav:hover{transform:translateY(-50%)}
+.lb-prev{left:max(10px,env(safe-area-inset-left))}
+.lb-next{right:max(10px,env(safe-area-inset-right))}
+html.lb-open{overflow:hidden}
+@media(max-width:680px){body{padding:18px 12px 36px}header{padding:26px 22px}}
+@media(max-width:560px){.gallery{gap:8px}.thumb{border-radius:11px}.thumb-cap{font-size:10.5px;padding:5px 7px 6px}.tabs{gap:6px}.tab{padding:9px 13px;font-size:13px}.lb-close{width:42px;height:42px;font-size:17px}.lb-nav{width:42px;height:42px;font-size:27px}.lb-prev{left:6px}.lb-next{right:6px}.lb-caption{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.thumb:hover,.thumb:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -44,70 +69,188 @@ footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:34px}
 <p>2026.12.15 ~ 12.18 · 사진 9장</p>
 </header>
 
-<h2 class="section-title">🌤️ 낮의 도쿄 산책 <span class="count">6장</span></h2>
-<section class="gallery" aria-label="낮의 도쿄 산책 사진">
-<figure>
-<a href="img/skytree-sumida.jpg">
-<img src="img/skytree-sumida.jpg" alt="스미다강 건너편으로 도쿄 스카이트리가 보이는 풍경과 강변에서 찍은 셀카" width="1200" height="1600" decoding="async">
-</a>
-<figcaption>📍 스미다강 · 도쿄 스카이트리</figcaption>
-</figure>
-<figure>
-<a href="img/asakusa-nakamise.jpg">
-<img src="img/asakusa-nakamise.jpg" alt="아사쿠사 나카미세 거리 양쪽 상점과 붉은 단풍 장식, 사람들이 오가는 모습" width="1200" height="1600" loading="lazy" decoding="async">
-</a>
-<figcaption>📍 아사쿠사 나카미세 거리</figcaption>
-</figure>
-<figure>
-<a href="img/sensoji-garden-selfie.jpg">
-<img src="img/sensoji-garden-selfie.jpg" alt="아사쿠사 센소지 본당과 정원을 배경으로 찍은 셀카" width="1200" height="1600" loading="lazy" decoding="async">
-</a>
-<figcaption>📍 아사쿠사 센소지 본당 · 정원</figcaption>
-</figure>
-<figure>
-<a href="img/sensoji-garden-view.jpg">
-<img src="img/sensoji-garden-view.jpg" alt="센소지 본당과 붉은 단풍, 연못과 정원 풍경" width="1600" height="1200" loading="lazy" decoding="async">
-</a>
-<figcaption>📍 아사쿠사 센소지 정원 풍경</figcaption>
-</figure>
-<figure>
-<a href="img/soramachi-tree.jpg">
-<img src="img/soramachi-tree.jpg" alt="도쿄 소라마치 광장에 세워진 크리스마스 트리" width="1200" height="1600" loading="lazy" decoding="async">
-</a>
-<figcaption>📍 도쿄 소라마치 크리스마스 트리</figcaption>
-</figure>
-<figure>
-<a href="img/meiji-shrine-gate.jpg">
-<img src="img/meiji-shrine-gate.jpg" alt="메이지 신궁 남신문 앞에서 찍은 셀카" width="1600" height="1200" loading="lazy" decoding="async">
-</a>
-<figcaption>📍 메이지 신궁 남신문</figcaption>
-</figure>
-</section>
+<div class="tabs" role="group" aria-label="사진 분류">
+<button class="tab" type="button" data-filter="all" data-label="전체" aria-pressed="true">전체 (9)</button>
+<button class="tab" type="button" data-filter="day" data-label="낮" aria-pressed="false">낮 (6)</button>
+<button class="tab" type="button" data-filter="night" data-label="밤" aria-pressed="false">밤 (3)</button>
+</div>
+<p class="hint">사진을 누르면 크게 볼 수 있어요 · 좌우로 넘겨 보세요</p>
 
-<h2 class="section-title">🌃 밤의 도쿄역 마루노우치 <span class="count">3장</span></h2>
-<figure>
-<a href="img/tokyo-station-view.jpg">
-<img src="img/tokyo-station-view.jpg" alt="밤 조명이 켜진 도쿄역 마루노우치 역사와 광장을 높은 곳에서 내려다본 야경" width="1600" height="1200" loading="lazy" decoding="async">
+<section class="gallery" id="tokyo-gallery" aria-label="도쿄 여행 사진">
+<a class="thumb" href="img/skytree-sumida.jpg" data-cat="day" data-caption="📍 스미다강 · 도쿄 스카이트리" aria-label="스미다강과 도쿄 스카이트리 사진 크게 보기">
+<span class="thumb-frame"><img src="img/skytree-sumida.jpg" alt="스미다강 건너편으로 도쿄 스카이트리가 보이는 풍경과 강변에서 찍은 셀카" width="1200" height="1600" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">📍 스미다강 · 도쿄 스카이트리</span>
 </a>
-<figcaption>🌃 도쿄역 마루노우치 — 밤 조명이 켜진 붉은 벽돌 역사와 광장</figcaption>
-</figure>
-<section class="gallery" aria-label="도쿄역 마루노우치 야경 기념 사진">
-<figure>
-<a href="img/tokyo-station-plaza.jpg">
-<img src="img/tokyo-station-plaza.jpg" alt="도쿄역 마루노우치 역사 앞 광장에서 찍은 야경 기념 사진" width="1600" height="1200" loading="lazy" decoding="async">
+<a class="thumb" href="img/asakusa-nakamise.jpg" data-cat="day" data-caption="📍 아사쿠사 나카미세 거리" aria-label="아사쿠사 나카미세 거리 사진 크게 보기">
+<span class="thumb-frame"><img src="img/asakusa-nakamise.jpg" alt="아사쿠사 나카미세 거리 양쪽 상점과 붉은 단풍 장식, 사람들이 오가는 모습" width="1200" height="1600" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">📍 아사쿠사 나카미세 거리</span>
 </a>
-<figcaption>📍 도쿄역 마루노우치 · 야경 기념 사진</figcaption>
-</figure>
-<figure>
-<a href="img/tokyo-station-selfie.jpg">
-<img src="img/tokyo-station-selfie.jpg" alt="도쿄역 마루노우치 역사를 배경으로 찍은 야경 셀카" width="1600" height="1200" loading="lazy" decoding="async">
+<a class="thumb" href="img/sensoji-garden-selfie.jpg" data-cat="day" data-caption="📍 아사쿠사 센소지 본당 · 정원" aria-label="아사쿠사 센소지 본당과 정원 셀카 사진 크게 보기">
+<span class="thumb-frame"><img src="img/sensoji-garden-selfie.jpg" alt="아사쿠사 센소지 본당과 정원을 배경으로 찍은 셀카" width="1200" height="1600" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">📍 아사쿠사 센소지 본당 · 정원</span>
 </a>
-<figcaption>📍 도쿄역 마루노우치 · 야경 셀카</figcaption>
-</figure>
+<a class="thumb" href="img/sensoji-garden-view.jpg" data-cat="day" data-caption="📍 아사쿠사 센소지 정원 풍경" aria-label="아사쿠사 센소지 정원 풍경 사진 크게 보기">
+<span class="thumb-frame"><img src="img/sensoji-garden-view.jpg" alt="센소지 본당과 붉은 단풍, 연못과 정원 풍경" width="1600" height="1200" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">📍 아사쿠사 센소지 정원 풍경</span>
+</a>
+<a class="thumb" href="img/soramachi-tree.jpg" data-cat="day" data-caption="📍 도쿄 소라마치 크리스마스 트리" aria-label="도쿄 소라마치 크리스마스 트리 사진 크게 보기">
+<span class="thumb-frame"><img src="img/soramachi-tree.jpg" alt="도쿄 소라마치 광장에 세워진 크리스마스 트리" width="1200" height="1600" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">📍 도쿄 소라마치 크리스마스 트리</span>
+</a>
+<a class="thumb" href="img/meiji-shrine-gate.jpg" data-cat="day" data-caption="📍 메이지 신궁 남신문" aria-label="메이지 신궁 남신문 사진 크게 보기">
+<span class="thumb-frame"><img src="img/meiji-shrine-gate.jpg" alt="메이지 신궁 남신문 앞에서 찍은 셀카" width="1600" height="1200" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">📍 메이지 신궁 남신문</span>
+</a>
+<a class="thumb" href="img/tokyo-station-view.jpg" data-cat="night" data-caption="🌃 도쿄역 마루노우치 — 밤 조명이 켜진 붉은 벽돌 역사와 광장" aria-label="도쿄역 마루노우치 야경 사진 크게 보기">
+<span class="thumb-frame"><img src="img/tokyo-station-view.jpg" alt="밤 조명이 켜진 도쿄역 마루노우치 역사와 광장을 높은 곳에서 내려다본 야경" width="1600" height="1200" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">🌃 도쿄역 마루노우치 야경</span>
+</a>
+<a class="thumb" href="img/tokyo-station-plaza.jpg" data-cat="night" data-caption="📍 도쿄역 마루노우치 · 야경 기념 사진" aria-label="도쿄역 마루노우치 야경 기념 사진 크게 보기">
+<span class="thumb-frame"><img src="img/tokyo-station-plaza.jpg" alt="도쿄역 마루노우치 역사 앞 광장에서 찍은 야경 기념 사진" width="1600" height="1200" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">📍 도쿄역 마루노우치 · 야경 기념 사진</span>
+</a>
+<a class="thumb" href="img/tokyo-station-selfie.jpg" data-cat="night" data-caption="📍 도쿄역 마루노우치 · 야경 셀카" aria-label="도쿄역 마루노우치 야경 셀카 사진 크게 보기">
+<span class="thumb-frame"><img src="img/tokyo-station-selfie.jpg" alt="도쿄역 마루노우치 역사를 배경으로 찍은 야경 셀카" width="1600" height="1200" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">📍 도쿄역 마루노우치 · 야경 셀카</span>
+</a>
 </section>
 
 <p class="author-tag">작성: 피클 · 2027-01-01</p>
 <footer>© 2027 이정풍</footer>
 </main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+<button class="lb-btn lb-close" id="lb-close" type="button" aria-label="닫기">✕</button>
+<button class="lb-btn lb-nav lb-prev" id="lb-prev" type="button" aria-label="이전 사진">‹</button>
+<button class="lb-btn lb-nav lb-next" id="lb-next" type="button" aria-label="다음 사진">›</button>
+<div class="lb-stage" id="lb-stage"><img class="lb-img" id="lb-img" alt="" decoding="async"></div>
+<div class="lb-bar"><span class="lb-caption" id="lb-caption"></span><span class="lb-count" id="lb-count" aria-live="polite"></span></div>
+</div>
+
+<script>
+(() => {
+const gallery = document.getElementById('tokyo-gallery');
+const lb = document.getElementById('lightbox');
+if (!gallery || !lb) return;
+const thumbs = Array.from(gallery.querySelectorAll('.thumb'));
+const tabs = Array.from(document.querySelectorAll('.tab'));
+
+const counts = {};
+thumbs.forEach(t => { const c = t.dataset.cat || 'all'; counts[c] = (counts[c] || 0) + 1; });
+counts.all = thumbs.length;
+tabs.forEach(tab => { tab.textContent = tab.dataset.label + ' (' + (counts[tab.dataset.filter] || 0) + ')'; });
+
+const lbImg = document.getElementById('lb-img');
+const lbCap = document.getElementById('lb-caption');
+const lbCount = document.getElementById('lb-count');
+const lbStage = document.getElementById('lb-stage');
+const lbBar = lb.querySelector('.lb-bar');
+const btnClose = document.getElementById('lb-close');
+const btnPrev = document.getElementById('lb-prev');
+const btnNext = document.getElementById('lb-next');
+
+let currentList = thumbs.slice();
+let currentIndex = -1;
+let lastFocus = null;
+
+function setFilter(filter) {
+ tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.filter === filter)));
+ const visible = thumbs.filter(t => filter === 'all' || t.dataset.cat === filter);
+ const shown = new Set(visible);
+ thumbs.forEach(t => { t.hidden = !shown.has(t); });
+ currentList = visible;
+}
+tabs.forEach(tab => tab.addEventListener('click', () => setFilter(tab.dataset.filter)));
+
+function show(i) {
+ const n = currentList.length;
+ if (!n) return;
+ currentIndex = ((i % n) + n) % n;
+ const t = currentList[currentIndex];
+ const thumbImg = t.querySelector('img');
+ lbImg.src = t.getAttribute('href');
+ lbImg.alt = thumbImg ? thumbImg.alt : '';
+ if (thumbImg) { lbImg.width = thumbImg.getAttribute('width'); lbImg.height = thumbImg.getAttribute('height'); }
+ lbCap.textContent = t.dataset.caption || '';
+ lbCount.textContent = (currentIndex + 1) + ' / ' + n;
+ const multi = n > 1;
+ btnPrev.hidden = !multi;
+ btnNext.hidden = !multi;
+ if (multi) {
+  [currentIndex + 1, currentIndex - 1].forEach(k => {
+   const pre = new Image();
+   pre.src = currentList[(k % n + n) % n].getAttribute('href');
+  });
+ }
+}
+
+function openLightbox(t) {
+ const i = currentList.indexOf(t);
+ if (i < 0) return;
+ lastFocus = document.activeElement;
+ show(i);
+ lb.hidden = false;
+ document.documentElement.classList.add('lb-open');
+ btnClose.focus({preventScroll:true});
+}
+
+function closeLightbox() {
+ if (lb.hidden) return;
+ lb.hidden = true;
+ document.documentElement.classList.remove('lb-open');
+ if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({preventScroll:true});
+}
+
+thumbs.forEach(t => t.addEventListener('click', e => {
+ if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+ e.preventDefault();
+ openLightbox(t);
+}));
+
+btnPrev.addEventListener('click', e => { e.stopPropagation(); show(currentIndex - 1); });
+btnNext.addEventListener('click', e => { e.stopPropagation(); show(currentIndex + 1); });
+btnClose.addEventListener('click', e => { e.stopPropagation(); closeLightbox(); });
+
+let swiped = false;
+lb.addEventListener('click', e => {
+ if (swiped) return;
+ if (e.target === lb || e.target === lbStage || e.target === lbBar || e.target === lbCap) closeLightbox();
+});
+
+let touchX = 0, touchY = 0, touching = false;
+lb.addEventListener('touchstart', e => {
+ if (e.touches.length !== 1) { touching = false; return; }
+ touching = true;
+ touchX = e.touches[0].clientX;
+ touchY = e.touches[0].clientY;
+}, {passive:true});
+lb.addEventListener('touchend', e => {
+ if (!touching) return;
+ touching = false;
+ const t = e.changedTouches[0];
+ const dx = t.clientX - touchX;
+ const dy = t.clientY - touchY;
+ if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+  swiped = true;
+  if (dx < 0) show(currentIndex + 1); else show(currentIndex - 1);
+  setTimeout(() => { swiped = false; }, 400);
+ }
+}, {passive:true});
+
+document.addEventListener('keydown', e => {
+ if (lb.hidden) return;
+ if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+ else if (e.key === 'ArrowRight') { e.preventDefault(); show(currentIndex + 1); }
+ else if (e.key === 'ArrowLeft') { e.preventDefault(); show(currentIndex - 1); }
+ else if (e.key === 'Tab') {
+  const focusables = [btnClose, btnPrev, btnNext].filter(b => !b.hidden);
+  const idx = focusables.indexOf(document.activeElement);
+  e.preventDefault();
+  const nextIdx = e.shiftKey ? (idx <= 0 ? focusables.length - 1 : idx - 1) : (idx + 1) % focusables.length;
+  focusables[nextIdx].focus();
+ }
+});
+})();
+</script>
 </body>
 </html>
