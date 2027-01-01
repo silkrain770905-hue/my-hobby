@@ -30,6 +30,12 @@ header p{margin:0;color:#cbd5e1;font-size:16px}
 .thumb:hover img{transform:scale(1.04)}
 .thumb-cap{display:block;padding:8px 11px 9px;font-size:12.5px;line-height:1.3;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid #334155;background:#1e293b}
 .hint{margin:-6px 2px 12px;font-size:12.5px;color:#64748b}
+.spec-card{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:4px 20px;margin-bottom:18px}
+.spec-card dl{margin:0}
+.spec-row{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid #334155}
+.spec-row:first-child{border-top:0}
+.spec-row dt{color:var(--accent-soft);font-weight:700;font-size:12.5px;letter-spacing:.03em}
+.spec-row dd{margin:0;color:#f1f5f9;font-size:14.5px;font-weight:600;line-height:1.45}
 footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:32px}
 
 .lightbox{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(2,6,23,.95);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:60px 16px 16px;touch-action:none;overscroll-behavior:contain}
@@ -48,7 +54,7 @@ footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:32px}
 .lb-prev{left:max(10px,env(safe-area-inset-left))}
 .lb-next{right:max(10px,env(safe-area-inset-right))}
 html.lb-open{overflow:hidden}
-@media(max-width:680px){body{padding:18px 12px 36px}header{padding:26px 22px}.info-card{padding:18px 20px}}
+@media(max-width:680px){body{padding:18px 12px 36px}header{padding:26px 22px}.info-card{padding:18px 20px}.spec-card{padding:2px 16px}.spec-row{grid-template-columns:96px 1fr;gap:10px}.spec-row dd{font-size:13.5px}}
 @media(max-width:560px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.thumb{border-radius:11px}.thumb-cap{font-size:11px;padding:6px 8px 7px}.lb-close{width:42px;height:42px;font-size:17px}.lb-nav{width:42px;height:42px;font-size:27px}.lb-prev{left:6px}.lb-next{right:6px}.lb-caption{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.thumb:hover,.thumb:hover img{transform:none}}
 </style>
@@ -62,7 +68,42 @@ html.lb-open{overflow:hidden}
 <p>라켓 세팅, 스트링, 코트 경기 기록을 편하게 적어 두는 공간이에요!</p>
 </header>
 
-<h2 class="section-title" style="margin-top:0">주력 라켓</h2>
+<h2 class="section-title" style="margin-top:0">2027-01-02 · 윌슨 DEFYER 100L &amp; 영하 8℃ 코트 출격 🎾</h2>
+<section class="info-card" aria-label="윌슨 DEFYER 100L">
+<span class="info-label">NEW RACKET</span>
+<p>윌슨 DEFYER 100L (1그립 / G1 · 4 1/8)</p>
+<small>📍 도원체육공원 테니스장 · 아키하바라 윈저 라켓샵 구매 · 작성: 피클</small>
+</section>
+<section class="spec-card" aria-label="윌슨 DEFYER 100L 스펙">
+<dl>
+<div class="spec-row"><dt>모델</dt><dd>Wilson DEFYER 100L (1그립 / G1 / 4 1/8)</dd></div>
+<div class="spec-row"><dt>무게 · 밸런스</dt><dd>285g (10.1 oz) · 32.0 cm (7 PTS HL)</dd></div>
+<div class="spec-row"><dt>헤드 · 패턴</dt><dd>100 sq in (645 cm²) · 16×19</dd></div>
+<div class="spec-row"><dt>구매 · 작업</dt><dd>2026-12-17 일본 아키하바라 윈저 라켓샵</dd></div>
+<div class="spec-row"><dt>스트링 텐션</dt><dd>45 lb (권장 47–57 lb) · 125 게이지 (스티커 수기 표기)</dd></div>
+</dl>
+</section>
+<p class="hint">사진을 누르면 크게 볼 수 있어요</p>
+<section class="gallery" id="wilson-gallery" aria-label="윌슨 DEFYER 100L 사진">
+<a class="thumb" href="img/wilson-defyer-100l-front.jpg" data-caption="🎾 윌슨 DEFYER 100L 전체 모습" aria-label="윌슨 DEFYER 100L 전체 모습 사진 크게 보기">
+<span class="thumb-frame"><img src="img/wilson-defyer-100l-front.jpg" alt="테이블 위에 놓인 빨간색 윌슨 DEFYER 100L 라켓 전체 모습" width="674" height="1600" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">🎾 윌슨 DEFYER 100L 전체 모습</span>
+</a>
+<a class="thumb" href="img/wilson-defyer-100l-sticker.jpg" data-caption="🏷️ 윈저 라켓샵 스트링 스티커 — 2026.12.17 · 45 lb · G1 · 125 게이지" aria-label="윈저 라켓샵 스트링 스티커 사진 크게 보기">
+<span class="thumb-frame"><img src="img/wilson-defyer-100l-sticker.jpg" alt="윌슨 라켓 프레임에 붙은 아키하바라 윈저 라켓샵 스트링 스티커" width="1200" height="1600" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">🏷️ 윈저 라켓샵 스트링 스티커 — 2026.12.17 · 45 lb · G1 · 125 게이지</span>
+</a>
+<a class="thumb" href="img/wilson-defyer-100l-specs.jpg" data-caption="📐 프레임 표기 — 100in² · 285g · 32.0cm · 16×19" aria-label="윌슨 DEFYER 100L 프레임 표기 사진 크게 보기">
+<span class="thumb-frame"><img src="img/wilson-defyer-100l-specs.jpg" alt="빨간 라켓 프레임에 적힌 16 X 19 · 100 SQ IN · 285 GRAMS · 7 PTS HL · 47-57 LBS 표기" width="1200" height="1600" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">📐 프레임 표기 — 100in² · 285g · 32.0cm · 16×19</span>
+</a>
+<a class="thumb" href="img/dowon-court-frost-2027-01-02.jpg" data-caption="❄️ 영하 8℃ 서리 내린 도원체육공원 3번 코트" aria-label="서리 내린 도원체육공원 테니스장 사진 크게 보기">
+<span class="thumb-frame"><img src="img/dowon-court-frost-2027-01-02.jpg" alt="이른 아침 서리가 내려 하얗게 덮인 도원체육공원 야외 테니스장 3번 코트" width="1200" height="1600" loading="lazy" decoding="async"></span>
+<span class="thumb-cap" aria-hidden="true">❄️ 영하 8℃ 서리 내린 도원체육공원 3번 코트</span>
+</a>
+</section>
+
+<h2 class="section-title">주력 라켓</h2>
 <section class="info-card" aria-label="주력 라켓">
 <span class="info-label">RACKET</span>
 <p>주력 라켓: 요넥스 EZONE 100SL (1그립/G1)</p>
@@ -95,10 +136,10 @@ html.lb-open{overflow:hidden}
 
 <script>
 (() => {
-const gallery = document.getElementById('tennis-gallery');
 const lb = document.getElementById('lightbox');
-if (!gallery || !lb) return;
-const list = Array.from(gallery.querySelectorAll('.thumb'));
+if (!lb) return;
+const list = Array.from(document.querySelectorAll('.gallery .thumb'));
+if (!list.length) return;
 const lbImg = document.getElementById('lb-img');
 const lbCap = document.getElementById('lb-caption');
 const lbCount = document.getElementById('lb-count');
