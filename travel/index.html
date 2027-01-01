@@ -22,11 +22,17 @@ header p{margin:0;color:#cbd5e1;font-size:16px}
 .note-card h2{font-size:19px;line-height:1.4;margin:0 0 6px}
 .note-card p{margin:0;color:#cbd5e1;font-size:15px}
 .note-date{display:inline-block;color:var(--accent-soft);font-weight:700;font-size:13px;letter-spacing:.02em;margin-bottom:6px}
+.photo-hero{margin:0 0 16px}
+.photo-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:8px}
+figure{margin:0;background:#1e293b;border:1px solid #334155;border-radius:18px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;background:#0f172a}
+figcaption{padding:10px 16px 12px;font-size:13px;color:#94a3b8}
+.author-tag{margin:0 4px 4px;font-size:12px;color:#94a3b8;letter-spacing:.02em}
 .next-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .next-list li{display:flex;align-items:center;gap:10px;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px 16px;font-size:15px}
 .next-list li span{color:var(--accent-soft);font-weight:700}
 footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:32px}
-@media(max-width:620px){body{padding:18px 12px 36px}header{padding:26px 22px}.note-card{padding:18px 20px}}
+@media(max-width:620px){body{padding:18px 12px 36px}header{padding:26px 22px}.note-card{padding:18px 20px}.photo-gallery{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -45,6 +51,23 @@ footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:32px}
 <h2>도쿄 3박 4일 자유 여행</h2>
 <p>야나카 긴자 · 아키하바라 · 소바 맛집</p>
 </article>
+
+<h2 class="section-title">도쿄역 마루노우치 야경 사진</h2>
+<figure class="photo-hero">
+<img src="img/tokyo-station-view.jpg" alt="밤 조명이 켜진 도쿄역 마루노우치 역사와 광장을 높은 곳에서 내려다본 야경" width="1600" height="1200" decoding="async">
+<figcaption>🌃 도쿄역 마루노우치 — 밤 조명이 켜진 붉은 벽돌 역사와 광장</figcaption>
+</figure>
+<section class="photo-gallery" aria-label="도쿄역 마루노우치 야경 기념 사진">
+<figure>
+<img src="img/tokyo-station-plaza.jpg" alt="도쿄역 마루노우치 역사 앞 광장에서 찍은 야경 기념 사진" width="1600" height="1200" loading="lazy" decoding="async">
+<figcaption>📍 도쿄역 마루노우치 · 야경 기념 사진</figcaption>
+</figure>
+<figure>
+<img src="img/tokyo-station-selfie.jpg" alt="도쿄역 마루노우치 역사를 배경으로 찍은 야경 셀카" width="1600" height="1200" loading="lazy" decoding="async">
+<figcaption>📍 도쿄역 마루노우치 · 야경 셀카</figcaption>
+</figure>
+</section>
+<p class="author-tag">작성: 피클 · 2027-01-01</p>
 
 <h2 class="section-title">다음 후보</h2>
 <section class="note-card" aria-label="다음 여행 후보">
