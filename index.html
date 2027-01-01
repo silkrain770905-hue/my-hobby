@@ -55,13 +55,26 @@ h2{font-size:21px;line-height:1.35;margin:0 0 8px}
 .log-item:hover .log-date,.log-item:focus-visible .log-date{color:#6ee7b7}
 .log-item:hover::after,.log-item:focus-visible::after{color:#34d399;transform:translateX(3px)}
 .log-date{color:#34d399;font-weight:700;font-size:.78rem;white-space:nowrap;transition:color .2s}
-#hobbies,#guest{scroll-margin-top:24px}
+.news-box{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:14px 16px 13px;margin-bottom:24px}
+.news-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin-bottom:8px}
+.news-head h2{font-size:.92rem;line-height:1.25;margin:0}
+.news-meta{font-size:.76rem;color:#94a3b8}
+.news-list{display:grid;gap:6px}
+.news-item{display:flex;align-items:flex-start;gap:8px;font-size:.83rem;line-height:1.45;color:#e2e8f0;--tint:100,116,139;--chip:#cbd5e1}
+.news-item .news-chip.is-intl{--tint:59,130,246;--chip:#93c5fd}
+.news-item .news-chip.is-domestic{--tint:16,185,129;--chip:#6ee7b7}
+.news-item .news-chip.is-economy{--tint:245,158,11;--chip:#fcd34d}
+.news-item .news-chip.is-weather{--tint:6,182,212;--chip:#67e8f9}
+.news-chip{flex:none;min-width:40px;text-align:center;font-size:.7rem;font-weight:700;padding:2px 7px;margin-top:1px;border-radius:99px;border:1px solid rgba(var(--tint),.45);background:rgba(var(--tint),.16);color:var(--chip)}
+.news-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.news-fallback{font-size:.82rem;color:#94a3b8;margin:0}
+#hobbies,#guest,#hot-news{scroll-margin-top:24px}
 footer{text-align:center;color:#94a3b8;font-size:13px}
 
 .comment-box{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:24px;margin-bottom:24px}
 .comment-box h2{margin:0 0 6px}
 .comment-note{color:#94a3b8;font-size:14px;margin:0 0 18px}
-@media(max-width:620px){body{padding:18px 12px 32px}.grid{grid-template-columns:1fr}header{padding:26px 22px 24px}.log-box{padding:12px 14px 8px}.comment-box{padding:20px}.log-item{padding:7px 8px;gap:8px}.log-pager button{min-width:32px;min-height:32px}}
+@media(max-width:620px){body{padding:18px 12px 32px}.grid{grid-template-columns:1fr}header{padding:26px 22px 24px}.log-box{padding:12px 14px 8px}.news-box{padding:12px 14px 11px}.news-item{font-size:.8rem}.comment-box{padding:20px}.log-item{padding:7px 8px;gap:8px}.log-pager button{min-width:32px;min-height:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.card:hover{transform:none}}
 .comment-box form{display:grid;gap:10px}.comment-box label{font-weight:600;font-size:14px}.comment-box input,.comment-box textarea{width:100%;border:1px solid #475569;background:#0f172a;color:#f1f5f9;border-radius:10px;padding:12px;font:inherit}.comment-box textarea{min-height:100px;resize:vertical}.comment-box button{justify-self:end;background:#10b981;color:#062e24;border:0;border-radius:10px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}.comment-box button:disabled{opacity:.55}.comment-box small,#guest-status{color:#94a3b8}#guest-list article{border-top:1px solid #334155;padding:14px 0;overflow-wrap:anywhere}#guest-list p{white-space:pre-wrap}
 </style>
@@ -75,6 +88,7 @@ footer{text-align:center;color:#94a3b8;font-size:13px}
 </header>
 <section class="log-box">
 <h2>📝 최근 기록</h2>
+<a class="log-item" href="#hot-news"><span class="log-date">2027-01-02</span><span>📰 그록 오늘의 핫 뉴스 자동 연동 완료 [피클]</span></a>
 <a class="log-item" href="./ai/"><span class="log-date">2027-01-02</span><span>🎨 AI 팀 한눈에 보기 손그림 분업표 추가 [피클]</span></a>
 <a class="log-item" href="./ai/"><span class="log-date">2027-01-01</span><span>🖥️ AI 노트 — 맥미니 장비 사진 2장 추가 [피클]</span></a>
 <a class="log-item" href="./travel/tokyo-2026-12/"><span class="log-date">2027-01-01</span><span>🗼 도쿄 3박 4일 앨범 (사진 9장) 오픈 [피클]</span></a>
@@ -133,6 +147,60 @@ function render() {
 prev.addEventListener('click', () => { if (page > 1) { page--; render(); } });
 next.addEventListener('click', () => { if (page < totalPages) { page++; render(); } });
 render();
+})();
+</script>
+<section class="news-box" id="hot-news" aria-labelledby="news-title">
+<div class="news-head">
+<h2 id="news-title">📰 오늘의 핫 뉴스 (그록)</h2>
+<span class="news-meta" id="news-meta">그록 자동 업데이트</span>
+</div>
+<div class="news-list" id="news-list" role="list"><p class="news-fallback">뉴스를 불러오는 중이거나 아직 오늘의 뉴스가 없어요.</p></div>
+</section>
+<script>
+(() => {
+const box = document.getElementById('hot-news');
+const list = document.getElementById('news-list');
+const meta = document.getElementById('news-meta');
+if (!box || !list || !meta) return;
+const FALLBACK = '뉴스를 불러오는 중이거나 아직 오늘의 뉴스가 없어요.';
+const chipClass = { '국제': 'is-intl', '국내': 'is-domestic', '경제': 'is-economy', '날씨': 'is-weather' };
+function showFallback() {
+ list.replaceChildren();
+ const p = document.createElement('p');
+ p.className = 'news-fallback';
+ p.textContent = FALLBACK;
+ list.append(p);
+}
+fetch('./news/grok-latest.json', { cache: 'no-store' })
+ .then(response => { if (!response.ok) throw new Error('http'); return response.json(); })
+ .then(data => {
+  if (!data || typeof data !== 'object') throw new Error('data');
+  const items = Array.isArray(data.items) ? data.items.filter(it => it && typeof it.summary === 'string' && it.summary.trim()).slice(0, 5) : [];
+  if (!items.length) { showFallback(); return; }
+  const parts = [];
+  if (typeof data.date === 'string' && data.date.trim()) parts.push(data.date.trim());
+  if (typeof data.updated === 'string' && data.updated.trim()) parts.push(data.updated.trim());
+  parts.push('그록 자동 업데이트');
+  meta.textContent = parts.join(' · ');
+  const title = typeof data.title === 'string' && data.title.trim() ? data.title.trim() : '';
+  if (title) { list.setAttribute('aria-label', title); box.title = title; }
+  list.replaceChildren();
+  items.forEach(it => {
+   const row = document.createElement('div');
+   row.className = 'news-item';
+   row.setAttribute('role', 'listitem');
+   const cat = typeof it.category === 'string' ? it.category.trim() : '';
+   const chip = document.createElement('span');
+   chip.className = 'news-chip' + (chipClass[cat] ? ' ' + chipClass[cat] : '');
+   chip.textContent = cat || '뉴스';
+   const text = document.createElement('span');
+   text.className = 'news-text';
+   text.textContent = it.summary.trim();
+   row.append(chip, text);
+   list.append(row);
+  });
+ })
+ .catch(showFallback);
 })();
 </script>
 <section class="grid" id="hobbies" aria-label="취미별 기록">
