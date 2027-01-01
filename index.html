@@ -183,7 +183,7 @@ fetch('./news/grok-latest.json', { cache: 'no-store' })
   parts.push('그록 자동 업데이트');
   meta.textContent = parts.join(' · ');
   const title = typeof data.title === 'string' && data.title.trim() ? data.title.trim() : '';
-  if (title) { list.setAttribute('aria-label', title); box.title = title; }
+  if (title) list.setAttribute('aria-label', title);
   list.replaceChildren();
   items.forEach(it => {
    const row = document.createElement('div');
