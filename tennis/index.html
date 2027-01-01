@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎾 테니스 기록 · 이정풍의 취미 기록장</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#10b981;--accent-soft:#6ee7b7;--tint:16,185,129;--base:#064e3b}
+body{margin:0;background:#0f172a;color:#f1f5f9;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65;padding:32px 16px 64px}
+.container{max-width:860px;margin:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid #fbbf24;outline-offset:4px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;color:#cbd5e1;background:#1e293b;border:1px solid #334155;border-radius:99px;padding:8px 16px;margin-bottom:16px;transition:border-color .2s,color .2s}
+.back:hover{border-color:var(--accent);color:var(--accent-soft)}
+header{background:linear-gradient(135deg,var(--base),#0f172a 88%);padding:36px 30px;border-radius:22px;margin-bottom:24px;box-shadow:0 12px 32px #0003;border:1px solid rgba(var(--tint),.35)}
+.badge{display:inline-block;background:rgba(var(--tint),.22);color:var(--accent-soft);border:1px solid rgba(var(--tint),.45);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.14em}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.25;margin:12px 0 8px}
+header p{margin:0;color:#cbd5e1;font-size:16px}
+.section-title{font-size:14px;font-weight:700;color:#94a3b8;letter-spacing:.06em;margin:28px 4px 12px}
+.info-card{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:22px 24px;margin-bottom:18px;border-color:rgba(var(--tint),.45);background:linear-gradient(135deg,rgba(var(--tint),.12),#1e293b 70%)}
+.info-label{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-soft);background:rgba(var(--tint),.18);border-radius:99px;padding:4px 11px;margin-bottom:10px}
+.info-card p{margin:0;font-size:20px;font-weight:700;line-height:1.4}
+.info-card small{display:block;margin-top:6px;color:#94a3b8;font-size:13px;font-weight:500}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
+figure{margin:0;background:#1e293b;border:1px solid #334155;border-radius:18px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;background:#0f172a}
+figcaption{padding:10px 16px 12px;font-size:13px;color:#94a3b8}
+footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:32px}
+@media(max-width:620px){body{padding:18px 12px 36px}header{padding:26px 22px}.gallery{grid-template-columns:1fr}.info-card{padding:18px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../">← 홈으로 돌아가기</a>
+<header>
+<span class="badge">TENNIS</span>
+<h1>🎾 테니스 기록</h1>
+<p>라켓 세팅, 스트링, 코트 경기 기록을 편하게 적어 두는 공간이에요!</p>
+</header>
+
+<h2 class="section-title" style="margin-top:0">주력 라켓</h2>
+<section class="info-card" aria-label="주력 라켓">
+<span class="info-label">RACKET</span>
+<p>주력 라켓: 요넥스 EZONE 100SL (1그립/G1)</p>
+<small>100in² · 270g · 330mm · 16×18 — 손이 작아 1그립(G1) 라켓을 씁니다.</small>
+</section>
+
+<h2 class="section-title">라켓 사진</h2>
+<section class="gallery" aria-label="라켓 사진">
+<figure>
+<img src="img/IMG_2228.jpg" alt="테이블 위에 놓인 파란색 테니스 라켓 전체 모습" width="1200" height="1600" loading="lazy" decoding="async">
+<figcaption>🎾 주력 라켓 전체 모습</figcaption>
+</figure>
+<figure>
+<img src="img/IMG_2230.jpg" alt="라켓 프레임에 적힌 100SL · 100in² · 270g · 330mm · 16x18 표기" width="1200" height="1600" loading="lazy" decoding="async">
+<figcaption>📐 프레임 표기 — 100in² · 270g · 330mm · 16×18</figcaption>
+</figure>
+</section>
+
+<footer>© 2027 이정풍</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>✈️ 여행 기록 · 이정풍의 취미 기록장</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#38bdf8;--accent-soft:#bae6fd;--tint:56,189,248;--base:#0c4a6e}
+body{margin:0;background:#0f172a;color:#f1f5f9;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65;padding:32px 16px 64px}
+.container{max-width:860px;margin:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid #fbbf24;outline-offset:4px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;color:#cbd5e1;background:#1e293b;border:1px solid #334155;border-radius:99px;padding:8px 16px;margin-bottom:16px;transition:border-color .2s,color .2s}
+.back:hover{border-color:var(--accent);color:var(--accent-soft)}
+header{background:linear-gradient(135deg,var(--base),#0f172a 88%);padding:36px 30px;border-radius:22px;margin-bottom:24px;box-shadow:0 12px 32px #0003;border:1px solid rgba(var(--tint),.35)}
+.badge{display:inline-block;background:rgba(var(--tint),.22);color:var(--accent-soft);border:1px solid rgba(var(--tint),.45);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.14em}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.25;margin:12px 0 8px}
+header p{margin:0;color:#cbd5e1;font-size:16px}
+.section-title{font-size:14px;font-weight:700;color:#94a3b8;letter-spacing:.06em;margin:28px 4px 12px}
+.note-card{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:22px 24px;margin-bottom:18px;border-left:4px solid var(--accent)}
+.note-card h2{font-size:19px;line-height:1.4;margin:0 0 6px}
+.note-card p{margin:0;color:#cbd5e1;font-size:15px}
+.note-date{display:inline-block;color:var(--accent-soft);font-weight:700;font-size:13px;letter-spacing:.02em;margin-bottom:6px}
+.next-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.next-list li{display:flex;align-items:center;gap:10px;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px 16px;font-size:15px}
+.next-list li span{color:var(--accent-soft);font-weight:700}
+footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:32px}
+@media(max-width:620px){body{padding:18px 12px 36px}header{padding:26px 22px}.note-card{padding:18px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="container">
+<a class="back" href="../">← 홈으로 돌아가기</a>
+<header>
+<span class="badge">TRAVEL</span>
+<h1>✈️ 여행 기록</h1>
+<p>기내 수화물 10kg 가볍게 떠나서 사진으로 남기는 자유 여행 기록!</p>
+</header>
+
+<h2 class="section-title" style="margin-top:0">다녀온 여행</h2>
+<article class="note-card">
+<span class="note-date">2026-12-15 ~ 12-18</span>
+<h2>도쿄 3박 4일 자유 여행</h2>
+<p>야나카 긴자 · 아키하바라 · 소바 맛집</p>
+</article>
+
+<h2 class="section-title">다음 후보</h2>
+<section class="note-card" aria-label="다음 여행 후보">
+<ul class="next-list">
+<li><span>🗻</span> 후지산 가와구치코</li>
+<li><span>♨️</span> 벳쇼온천</li>
+<li><span>⛴️</span> 대마도</li>
+</ul>
+</section>
+
+<footer>© 2027 이정풍</footer>
+</main>
+</body>
+</html>
